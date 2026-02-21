@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rwanda 1994 · Ta séquence d'apprentissage · 12e année</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #111009;
+  --brun-fonce: #1e140d;
+  --brun: #2e1c10;
+  --terre: #7a3e1e;
+  --rouge: #c0392b;
+  --rouge-vif: #e84040;
+  --or: #d4a843;
+  --creme: #f5ece0;
+  --creme-pale: #faf5ee;
+  --gris: #9e8e7d;
+  --vert-rwanda: #20603d;
+  --bleu-info: #1a6b9a;
+  --blanc: #fff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--creme-pale);
+  color: var(--brun-fonce);
+  overflow-x: hidden;
+}
+
+/* ══════════════ NAV ══════════════ */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  background: var(--noir);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 3rem;
+  height: 60px;
+}
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--or);
+  letter-spacing: 0.03em;
+}
+.nav-links {
+  display: flex; gap:0; list-style:none;
+}
+.nav-links a {
+  display:block;
+  color: var(--gris);
+  text-decoration:none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 1.2rem;
+  height: 60px;
+  line-height: 60px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color:var(--or); background:rgba(255,255,255,0.04); }
+.nav-week {
+  display:flex; gap:0.4rem;
+}
+.week-dot {
+  width:28px; height:28px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.65rem;
+  color:var(--gris);
+  cursor:pointer;
+  transition: all 0.2s;
+  text-decoration:none;
+}
+.week-dot:hover { background:var(--rouge); color:white; border-color:var(--rouge); }
+
+/* ══════════════ HERO ══════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--noir);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(122,62,30,0.25) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.015) 80px, rgba(255,255,255,0.015) 81px);
+}
+.hero-left {
+  padding: 5rem 3rem 5rem 5rem;
+  position:relative; z-index:1;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:rgba(192,57,43,0.15);
+  border:1px solid rgba(192,57,43,0.3);
+  color:var(--rouge-vif);
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  padding:0.35rem 0.9rem;
+  border-radius:2px;
+  margin-bottom:2rem;
+  opacity:0;
+  animation: slideIn 0.7s ease 0.2s forwards;
+}
+.hero h1 {
+  font-family:'DM Serif Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--blanc);
+  line-height:1.0;
+  margin-bottom:1.5rem;
+  opacity:0;
+  animation: slideIn 0.7s ease 0.4s forwards;
+}
+.hero h1 em {
+  font-style:italic;
+  color:var(--or);
+}
+.hero-intro {
+  font-size:1.05rem;
+  color:var(--gris);
+  line-height:1.8;
+  font-weight:300;
+  max-width:480px;
+  margin-bottom:2.5rem;
+  opacity:0;
+  animation: slideIn 0.7s ease 0.6s forwards;
+}
+.hero-intro strong { color:var(--creme); font-weight:500; }
+.hero-stats {
+  display:flex; gap:2rem;
+  margin-bottom:2.5rem;
+  opacity:0;
+  animation: slideIn 0.7s ease 0.8s forwards;
+}
+.stat { text-align:center; }
+.stat-num {
+  font-family:'DM Serif Display', serif;
+  font-size:2.2rem;
+  color:var(--or);
+  display:block;
+}
+.stat-label { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gris); }
+.hero-cta {
+  display:inline-flex; align-items:center; gap:0.7rem;
+  background: var(--rouge);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.9rem;
+  padding:0.85rem 2rem;
+  transition: background 0.2s, transform 0.2s;
+  opacity:0;
+  animation: slideIn 0.7s ease 1s forwards;
+}
+.hero-cta:hover { background:var(--rouge-vif); transform:translateY(-2px); }
+.hero-right {
+  padding: 5rem 5rem 5rem 2rem;
+  position:relative; z-index:1;
+  opacity:0;
+  animation: fadeIn 1s ease 0.5s forwards;
+}
+.week-preview {
+  display:flex; flex-direction:column; gap:0.8rem;
+}
+.week-prev-item {
+  display:flex; align-items:center; gap:1.2rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  padding:1rem 1.2rem;
+  border-radius:3px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor:pointer;
+  text-decoration:none;
+}
+.week-prev-item:hover { border-color:rgba(192,57,43,0.4); background:rgba(192,57,43,0.06); }
+.wprev-num {
+  font-family:'DM Serif Display', serif;
+  font-size:1.6rem;
+  color:var(--rouge);
+  min-width:2rem;
+  text-align:center;
+}
+.wprev-info { flex:1; }
+.wprev-week { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gris); margin-bottom:0.15rem; }
+.wprev-title { font-size:0.92rem; color:var(--creme); font-weight:500; }
+.wprev-dur { font-size:0.72rem; color:var(--gris); margin-top:0.15rem; }
+.wprev-arrow { color:var(--rouge); opacity:0.5; font-size:1.1rem; }
+
+/* ══════════════ INTRO BANDE ══════════════ */
+.intro-band {
+  background:var(--vert-rwanda);
+  padding:1.2rem 3rem;
+  text-align:center;
+  font-size:0.82rem;
+  color:rgba(255,255,255,0.85);
+  letter-spacing:0.05em;
+  font-weight:400;
+}
+.intro-band strong { color:white; }
+
+/* ══════════════ SECTION BASE ══════════════ */
+section { padding:5rem 0; }
+.container { max-width:960px; margin:0 auto; padding:0 2rem; }
+.container-wide { max-width:1140px; margin:0 auto; padding:0 2rem; }
+
+/* En-tête de section */
+.s-eyebrow {
+  font-size:0.68rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--rouge);
+  margin-bottom:0.5rem;
+}
+.s-title {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height:1.15;
+  margin-bottom:1rem;
+}
+.s-line { width:50px; height:2px; background:var(--rouge); margin-bottom:2rem; }
+.s-intro {
+  font-size:1.05rem;
+  line-height:1.85;
+  font-weight:300;
+  color:#3a2a1e;
+  max-width:680px;
+}
+
+/* ══════════════ SECTION INTRO ÉLÈVE ══════════════ */
+#bienvenue {
+  background:var(--brun-fonce);
+  color:var(--creme);
+  padding:5rem 0;
+}
+.bvn-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:start;
+  margin-top:2rem;
+}
+.bvn-text p {
+  font-size:1.05rem;
+  line-height:1.88;
+  font-weight:300;
+  margin-bottom:1.2rem;
+  color:var(--creme);
+}
+.bvn-text p strong { color:var(--or); font-weight:500; }
+.bvn-text .s-title { color:var(--blanc); }
+.callout {
+  background:rgba(212,168,67,0.1);
+  border-left:3px solid var(--or);
+  padding:1.4rem 1.6rem;
+  margin-bottom:1.2rem;
+}
+.callout h4 { font-family:'DM Serif Display', serif; font-size:1rem; color:var(--or); margin-bottom:0.4rem; }
+.callout p { font-size:0.9rem; color:var(--gris); line-height:1.7; }
+.callout-rouge {
+  background:rgba(192,57,43,0.1);
+  border-left:3px solid var(--rouge);
+}
+.callout-rouge h4 { color:var(--rouge-vif); }
+
+/* ══════════════ SEMAINES ══════════════ */
+.semaine-section {
+  padding:0;
+}
+.semaine-header {
+  padding:4rem 0 2rem;
+  position:relative;
+  overflow:hidden;
+}
+.s1-bg { background: linear-gradient(135deg, #1e140d 0%, #2e1c10 100%); color:var(--creme); }
+.s2-bg { background: #f5ece0; color:var(--brun-fonce); }
+.s3-bg { background: linear-gradient(135deg, #0e1f17 0%, #152b1f 100%); color:var(--creme); }
+.s4-bg { background: #fff8f0; color:var(--brun-fonce); }
+.s5-bg { background: linear-gradient(135deg, #111009 0%, #1e140d 100%); color:var(--creme); }
+
+.sh-inner {
+  max-width:960px;
+  margin:0 auto;
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:2.5rem;
+  align-items:center;
+}
+.sh-num {
+  font-family:'DM Serif Display', serif;
+  font-size:7rem;
+  line-height:1;
+  font-weight:400;
+  opacity:0.12;
+}
+.s1-bg .sh-num, .s3-bg .sh-num, .s5-bg .sh-num { color:var(--or); }
+.s2-bg .sh-num, .s4-bg .sh-num { color:var(--brun); }
+.sh-content {}
+.sh-tag {
+  display:inline-block;
+  font-size:0.68rem;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding:0.25rem 0.8rem;
+  border-radius:2px;
+  margin-bottom:0.7rem;
+}
+.s1-bg .sh-tag { background:rgba(192,57,43,0.2); color:var(--rouge-vif); }
+.s2-bg .sh-tag { background:rgba(192,57,43,0.1); color:var(--rouge); }
+.s3-bg .sh-tag { background:rgba(32,96,61,0.3); color:#5ec98a; }
+.s4-bg .sh-tag { background:rgba(26,107,154,0.1); color:var(--bleu-info); }
+.s5-bg .sh-tag { background:rgba(212,168,67,0.15); color:var(--or); }
+.sh-title {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height:1.15;
+  margin-bottom:0.6rem;
+}
+.sh-sub { font-size:0.95rem; opacity:0.65; font-weight:300; }
+.sh-dur {
+  margin-top:0.8rem;
+  font-size:0.78rem;
+  font-weight:500;
+  letter-spacing:0.08em;
+}
+.s1-bg .sh-dur, .s3-bg .sh-dur, .s5-bg .sh-dur { color:var(--or); }
+.s2-bg .sh-dur, .s4-bg .sh-dur { color:var(--terre); }
+
+/* ── Contenu semaine ── */
+.semaine-body {
+  padding:3rem 0 4rem;
+}
+.s1-body { background:#faf5ee; }
+.s2-body { background:var(--brun-fonce); color:var(--creme); }
+.s3-body { background:#f5ece0; }
+.s4-body { background:var(--brun-fonce); color:var(--creme); }
+.s5-body { background:#faf5ee; }
+
+.activite-bloc {
+  display:grid;
+  grid-template-columns:3.5rem 1fr;
+  gap:1.5rem;
+  align-items:start;
+  padding:2rem 0;
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  opacity:0;
+  transform:translateY(18px);
+  transition:all 0.55s ease;
+}
+.activite-bloc.dark-border { border-bottom-color:rgba(255,255,255,0.06); }
+.activite-bloc.visible { opacity:1; transform:translateY(0); }
+.activite-bloc:last-child { border-bottom:none; }
+.ab-step {
+  width:3rem; height:3rem;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display', serif;
+  font-size:1.1rem;
+  font-weight:700;
+  flex-shrink:0;
+  margin-top:0.3rem;
+}
+.step-rouge { background:rgba(192,57,43,0.15); color:var(--rouge); border:1.5px solid rgba(192,57,43,0.3); }
+.step-or { background:rgba(212,168,67,0.15); color:var(--or); border:1.5px solid rgba(212,168,67,0.3); }
+.step-vert { background:rgba(32,96,61,0.15); color:#4caf82; border:1.5px solid rgba(32,96,61,0.3); }
+.step-bleu { background:rgba(26,107,154,0.12); color:#5aabdd; border:1.5px solid rgba(26,107,154,0.3); }
+
+.ab-content {}
+.ab-meta {
+  display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;
+  margin-bottom:0.6rem;
+}
+.badge {
+  font-size:0.62rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.2rem 0.65rem;
+  border-radius:2px;
+}
+.b-type { background:rgba(192,57,43,0.1); color:var(--rouge); }
+.b-dark-type { background:rgba(192,57,43,0.2); color:var(--rouge-vif); }
+.b-dur { background:rgba(0,0,0,0.06); color:#666; }
+.b-dark-dur { background:rgba(255,255,255,0.08); color:var(--gris); }
+.b-mode { background:rgba(212,168,67,0.1); color:var(--terre); }
+.b-dark-mode { background:rgba(212,168,67,0.12); color:var(--or); }
+
+.ab-content h3 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.25rem;
+  margin-bottom:0.6rem;
+  line-height:1.25;
+}
+.ab-content p { font-size:0.93rem; line-height:1.82; font-weight:300; }
+.ab-content p strong { font-weight:600; }
+
+.ab-box {
+  margin-top:1rem;
+  padding:1rem 1.2rem;
+  border-radius:3px;
+  font-size:0.87rem;
+  line-height:1.75;
+}
+.box-light { background:rgba(122,62,30,0.07); border-left:2.5px solid var(--terre); }
+.box-dark { background:rgba(255,255,255,0.05); border-left:2.5px solid var(--or); }
+.box-vert { background:rgba(32,96,61,0.08); border-left:2.5px solid #4caf82; }
+.box-rouge { background:rgba(192,57,43,0.08); border-left:2.5px solid var(--rouge); }
+
+.ab-tasks { margin-top:0.9rem; list-style:none; padding:0; }
+.ab-tasks li {
+  padding:0.4rem 0 0.4rem 1.3rem;
+  position:relative;
+  font-size:0.88rem;
+  line-height:1.65;
+}
+.ab-tasks li::before { content:'›'; position:absolute; left:0; color:var(--rouge); font-weight:bold; font-size:1rem; }
+.ab-tasks.dark li::before { color:var(--or); }
+
+/* ── Film block ── */
+.film-block {
+  background:var(--noir);
+  color:var(--creme);
+  border-radius:4px;
+  overflow:hidden;
+  margin:2rem 0;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+}
+.film-poster {
+  background: linear-gradient(135deg, #1a0a05 0%, #3d1a0a 50%, #1a0a05 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:2.5rem 1.5rem;
+  text-align:center;
+  border-right:1px solid rgba(255,255,255,0.06);
+}
+.film-icon { font-size:3.5rem; margin-bottom:0.7rem; }
+.film-titre {
+  font-family:'DM Serif Display', serif;
+  font-size:1.3rem;
+  color:var(--or);
+  margin-bottom:0.3rem;
+}
+.film-annee { font-size:0.78rem; color:var(--gris); letter-spacing:0.1em; }
+.film-details { padding:2rem 2.5rem; }
+.film-details h4 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.1rem;
+  color:var(--blanc);
+  margin-bottom:0.7rem;
+}
+.film-details p { font-size:0.9rem; color:var(--gris); line-height:1.8; margin-bottom:1rem; }
+.film-questions { margin-top:1rem; }
+.film-questions h5 {
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--or);
+  margin-bottom:0.7rem;
+}
+.film-q {
+  display:flex; gap:0.8rem;
+  margin-bottom:0.6rem;
+  font-size:0.87rem;
+  color:var(--creme);
+  line-height:1.65;
+}
+.q-num {
+  width:22px; height:22px;
+  border-radius:50%;
+  background:rgba(192,57,43,0.2);
+  border:1px solid rgba(192,57,43,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.65rem;
+  color:var(--rouge-vif);
+  flex-shrink:0;
+  margin-top:0.15rem;
+}
+
+/* ── Ressources box ── */
+.ressources-box {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:0.8rem;
+  margin-top:1.5rem;
+}
+.res-item {
+  display:flex; gap:0.7rem; align-items:flex-start;
+  padding:0.9rem 1rem;
+  border-radius:3px;
+  font-size:0.83rem;
+  line-height:1.6;
+}
+.res-light { background:rgba(122,62,30,0.06); }
+.res-dark { background:rgba(255,255,255,0.05); }
+.res-icon { font-size:1.3rem; flex-shrink:0; }
+.res-info {}
+.res-type { font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--rouge); font-weight:600; display:block; margin-bottom:0.1rem; }
+.res-type-dark { color:var(--or); }
+.res-name { font-weight:500; }
+
+/* ── Tâche finale semaine ── */
+.tache-finale {
+  margin-top:2.5rem;
+  background:linear-gradient(135deg, var(--rouge) 0%, var(--rouge-vif) 100%);
+  color:white;
+  padding:1.8rem 2rem;
+  border-radius:3px;
+  display:flex; gap:1.5rem; align-items:flex-start;
+}
+.tf-icon { font-size:2rem; flex-shrink:0; }
+.tf-content h4 { font-family:'DM Serif Display', serif; font-size:1.1rem; margin-bottom:0.4rem; }
+.tf-content p { font-size:0.88rem; opacity:0.9; line-height:1.7; }
+
+.tache-or {
+  background:linear-gradient(135deg, #c9922e 0%, var(--or) 100%);
+}
+.tache-vert {
+  background:linear-gradient(135deg, var(--vert-rwanda) 0%, #2e8b57 100%);
+}
+.tache-bleu {
+  background:linear-gradient(135deg, var(--bleu-info) 0%, #2196b6 100%);
+}
+
+/* ── Évaluation semaine ── */
+.eval-pill {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-size:0.72rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.25rem 0.8rem;
+  border-radius:20px;
+  margin-top:0.7rem;
+}
+.ep-formative { background:rgba(32,96,61,0.15); color:var(--vert-rwanda); border:1px solid rgba(32,96,61,0.25); }
+.ep-sommative { background:rgba(192,57,43,0.12); color:var(--rouge); border:1px solid rgba(192,57,43,0.25); }
+.ep-formative-dark { background:rgba(78,175,130,0.15); color:#4ecf8a; border:1px solid rgba(78,175,130,0.2); }
+.ep-sommative-dark { background:rgba(232,64,64,0.15); color:#ff7070; border:1px solid rgba(232,64,64,0.2); }
+
+/* ══════════════ SECTION SYNTHÈSE FINALE ══════════════ */
+#synthese {
+  background:var(--noir);
+  color:var(--creme);
+  padding:5rem 0;
+}
+.syn-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  margin-top:2.5rem;
+}
+.syn-card {
+  padding:2rem;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.syn-card h4 {
+  font-family:'DM Serif Display', serif;
+  font-size:1.2rem;
+  color:var(--blanc);
+  margin-bottom:0.8rem;
+  padding-bottom:0.6rem;
+  border-bottom:1px solid rgba(212,168,67,0.2);
+}
+.crit-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.6rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:0.87rem;
+}
+.crit-row:last-child { border-bottom:none; }
+.crit-row span { color:var(--gris); }
+.crit-row strong { color:var(--or); font-family:'DM Serif Display', serif; font-size:1.1rem; }
+
+/* ══════════════ CITATION ══════════════ */
+.quote-section {
+  background:var(--brun);
+  padding:4rem 0;
+  text-align:center;
+}
+.quote-text {
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(1.5rem, 3vw, 2.3rem);
+  font-style:italic;
+  color:var(--creme);
+  line-height:1.5;
+  max-width:720px;
+  margin:0 auto 1rem;
+}
+.quote-source { font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); }
+
+/* ══════════════ FOOTER ══════════════ */
+footer {
+  background:var(--noir);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:2.5rem 0;
+  text-align:center;
+}
+footer p { font-size:0.8rem; color:var(--gris); margin-bottom:0.3rem; }
+footer p strong { color:var(--or); }
+.footer-mem { color:rgba(158,142,125,0.35) !important; font-size:0.7rem !important; margin-top:1rem !important; }
+
+/* ══════════════ ANIMATIONS ══════════════ */
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width:900px) {
+  nav { padding:0 1.5rem; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { padding:2rem 2rem 4rem; }
+  .hero-left { padding:4rem 2rem 2rem; }
+  .bvn-grid { grid-template-columns:1fr; }
+  .sh-inner { grid-template-columns:1fr; }
+  .sh-num { display:none; }
+  .film-block { grid-template-columns:1fr; }
+  .syn-grid { grid-template-columns:1fr; }
+  .activite-bloc { grid-template-columns:1fr; }
+  .ab-step { display:none; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--noir); }
+::-webkit-scrollbar-thumb { background:var(--rouge); }
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <div class="nav-brand">Rwanda 1994</div>
+  <ul class="nav-links">
+    <li><a href="#bienvenue">Introduction</a></li>
+    <li><a href="#semaine1">S1</a></li>
+    <li><a href="#semaine2">S2</a></li>
+    <li><a href="#semaine3">S3</a></li>
+    <li><a href="#semaine4">S4</a></li>
+    <li><a href="#semaine5">S5</a></li>
+    <li><a href="#synthese">Évaluation</a></li>
+  </ul>
+  <div class="nav-week">
+    <a href="#semaine1" class="week-dot">S1</a>
+    <a href="#semaine2" class="week-dot">S2</a>
+    <a href="#semaine3" class="week-dot">S3</a>
+    <a href="#semaine4" class="week-dot">S4</a>
+    <a href="#semaine5" class="week-dot">S5</a>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">📍 12e année · Histoire · 5 semaines</div>
+    <h1>Le Génocide<br>du <em>Rwanda</em><br>en 1994</h1>
+    <p class="hero-intro">
+      Bienvenue dans cette séquence d'apprentissage. Au cours des 5 prochaines semaines, tu vas <strong>explorer, analyser et comprendre</strong> l'un des événements les plus tragiques de l'histoire contemporaine — pour ne jamais oublier, et pour devenir un·e citoyen·ne engagé·e.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Semaines</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">75<small style="font-size:1rem">min</small></span>
+        <span class="stat-label">par séance</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1</span>
+        <span class="stat-label">Film</span>
+      </div>
+    </div>
+    <a href="#bienvenue" class="hero-cta">Commencer la séquence →</a>
+  </div>
+  <div class="hero-right">
+    <div class="week-preview">
+      <a href="#semaine1" class="week-prev-item">
+        <div class="wprev-num">1</div>
+        <div class="wprev-info">
+          <div class="wprev-week">Semaine 1</div>
+          <div class="wprev-title">Racines de la haine — Le Rwanda avant 1994</div>
+          <div class="wprev-dur">75 min · Analyse de sources · Chronologie</div>
+        </div>
+        <div class="wprev-arrow">›</div>
+      </a>
+      <a href="#semaine2" class="week-prev-item">
+        <div class="wprev-num">2</div>
+        <div class="wprev-info">
+          <div class="wprev-week">Semaine 2</div>
+          <div class="wprev-title">Propagande &amp; déshumanisation</div>
+          <div class="wprev-dur">75 min · Analyse critique · Discussion</div>
+        </div>
+        <div class="wprev-arrow">›</div>
+      </a>
+      <a href="#semaine3" class="week-prev-item">
+        <div class="wprev-num">3</div>
+        <div class="wprev-info">
+          <div class="wprev-week">Semaine 3</div>
+          <div class="wprev-title">Hotel Rwanda — Visionnement &amp; analyse du film</div>
+          <div class="wprev-dur">75 min · Cinéma historique</div>
+        </div>
+        <div class="wprev-arrow">›</div>
+      </a>
+      <a href="#semaine4" class="week-prev-item">
+        <div class="wprev-num">4</div>
+        <div class="wprev-info">
+          <div class="wprev-week">Semaine 4</div>
+          <div class="wprev-title">Le monde regardait — L'inaction internationale</div>
+          <div class="wprev-dur">75 min · Simulation · Jeu de rôle</div>
+        </div>
+        <div class="wprev-arrow">›</div>
+      </a>
+      <a href="#semaine5" class="week-prev-item">
+        <div class="wprev-num">5</div>
+        <div class="wprev-info">
+          <div class="wprev-week">Semaine 5</div>
+          <div class="wprev-title">Mémoire, justice &amp; engagement citoyen</div>
+          <div class="wprev-dur">75 min · Production finale · Présentation</div>
+        </div>
+        <div class="wprev-arrow">›</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="intro-band">
+  🌍 <strong>Note importante :</strong> Cette séquence traite d'événements graves et douloureux. Tu es invité·e à les aborder avec respect, curiosité et empathie. Si des émotions surgissent, c'est normal — parles-en.
+</div>
+
+<!-- ════════════ BIENVENUE ════════════ -->
+<section id="bienvenue">
+  <div class="container">
+    <p class="s-eyebrow" style="color:var(--or);">Introduction</p>
+    <h2 class="s-title" style="color:var(--blanc);">Avant de commencer : ce que tu vas vivre</h2>
+    <div class="s-line"></div>
+    <div class="bvn-grid">
+      <div class="bvn-text">
+        <p>Entre avril et juillet 1994, en <strong>100 jours</strong>, environ <strong>800 000 personnes</strong> — en majorité des Tutsis — ont été assassinées au Rwanda. Ce génocide a choqué le monde entier et pose des questions qui nous concernent encore aujourd'hui : Comment une société peut-elle basculer dans la violence de masse ? Pourquoi la communauté internationale n'est-elle pas intervenue ? Que nous enseigne ce drame pour l'avenir ?</p>
+        <p>Pendant 5 semaines, tu vas explorer ces questions grâce à des <strong>sources historiques authentiques</strong>, des <strong>témoignages de survivants</strong>, le visionnement du film <strong><em>Hotel Rwanda</em></strong>, et des activités qui t'amèneront à réfléchir, débattre et créer.</p>
+        <p>Cette séquence n'est pas un simple cours magistral. <strong>Tu es au centre de ton apprentissage.</strong></p>
+      </div>
+      <div>
+        <div class="callout">
+          <h4>🎯 Ce que tu apprendras</h4>
+          <p>Les causes historiques du génocide, les mécanismes de la propagande, le rôle du monde face à l'horreur, et comment construire un engagement citoyen face aux injustices.</p>
+        </div>
+        <div class="callout">
+          <h4>📋 Ce que tu produiras</h4>
+          <p>Un journal de bord réflexif chaque semaine, une analyse du film <em>Hotel Rwanda</em>, une simulation de l'ONU, et une création finale de ton choix (infographie, podcast, texte argumentatif…)</p>
+        </div>
+        <div class="callout callout-rouge">
+          <h4>❤️ Contenu sensible</h4>
+          <p>Certaines images, vidéos et témoignages peuvent être difficiles à recevoir émotionnellement. C'est normal. Tu as le droit de prendre une pause, de demander du soutien ou d'en parler après la séance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SEMAINE 1 ════════════ -->
+<div id="semaine1" class="semaine-section">
+  <div class="semaine-header s1-bg">
+    <div class="sh-inner">
+      <div class="sh-num">1</div>
+      <div class="sh-content">
+        <span class="sh-tag">Semaine 1 · 75 minutes</span>
+        <h2 class="sh-title">Racines de la haine<br>Le Rwanda avant 1994</h2>
+        <p class="sh-sub">Comment une société en arrive-t-elle à un génocide ? Comprendre les racines est la première étape.</p>
+        <div class="sh-dur">🕐 75 min · Analyse documentaire · Chronologie interactive · Réflexion écrite</div>
+      </div>
+    </div>
+  </div>
+  <div class="semaine-body s1-body">
+    <div class="container">
+
+      <div class="activite-bloc">
+        <div class="ab-step step-rouge">A</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Mise en contexte</span>
+            <span class="badge b-dur">0–10 min</span>
+            <span class="badge b-mode">Individuel</span>
+          </div>
+          <h3>Qu'est-ce que tu sais déjà ?</h3>
+          <p>Avant que le cours commence, prends 5 minutes pour noter dans ton journal de bord numérique <strong>ce que tu sais déjà sur le Rwanda</strong>. Pas de bonne ou mauvaise réponse — c'est un point de départ honnête. Tu reviendras à cette page à la semaine 5 pour mesurer ton chemin parcouru.</p>
+          <div class="ab-box box-light">
+            <strong>📝 Dans ton journal (Book Creator / Google Doc) :</strong><br>
+            Note 3 mots qui te viennent spontanément quand tu entends « Rwanda 1994 ». Tu y rereviendras à la fin de la séquence.
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-rouge">B</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Vidéo + analyse</span>
+            <span class="badge b-dur">10–30 min</span>
+            <span class="badge b-mode">Individuel puis dyades</span>
+          </div>
+          <h3>La colonisation belge et la construction des identités ethniques</h3>
+          <p>Visionne la vidéo explicative sur la colonisation du Rwanda par l'Allemagne puis la Belgique (1884–1962). C'est lors de cette période que la distinction <strong>Hutu / Tutsi</strong> est radicalisée et institutionnalisée — notamment par les cartes d'identité ethniques imposées par les Belges en 1933.</p>
+          <div class="ab-box box-light">
+            <strong>🎬 Ressource :</strong> Vidéo « Rwanda : aux origines du génocide » — Chaîne Youtube Arte (17 min)<br><br>
+            <strong>❓ Pendant le visionnement, note :</strong><br>
+            1. Comment les colonisateurs ont-ils utilisé les différences physiques pour diviser la population ?<br>
+            2. Quel rôle jouait la carte d'identité ethnique dans le quotidien des Rwandais ?<br>
+            3. Qu'est-ce qui distinguait réellement Hutus et Tutsis avant la colonisation ?
+          </div>
+          <ul class="ab-tasks">
+            <li>Compare tes réponses avec celles de ton/ta partenaire et discute des points de divergence.</li>
+            <li>Notez 1 question que vous n'avez pas pu répondre — elle sera partagée avec la classe.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-or">C</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Chronologie interactive</span>
+            <span class="badge b-dur">30–55 min</span>
+            <span class="badge b-mode">Groupes de 3</span>
+          </div>
+          <h3>Construire la chronologie : de 1959 à 1994</h3>
+          <p>En groupes de 3, vous recevez un ensemble de <strong>cartes événements</strong> (format numérique sur Google Slides ou Padlet) que vous devez placer dans l'ordre chronologique et relier par des flèches de causalité. <em>La question centrale : est-ce que le génocide était inévitable, ou aurait-il pu être évité ?</em></p>
+          <ul class="ab-tasks">
+            <li><strong>1959 :</strong> Révolution hutu, premiers pogroms, exil des Tutsis</li>
+            <li><strong>1962 :</strong> Indépendance du Rwanda sous gouvernement Hutu</li>
+            <li><strong>1973 :</strong> Coup d'État du général Habyarimana</li>
+            <li><strong>1990 :</strong> Début de la guerre civile avec le FPR (Front patriotique rwandais)</li>
+            <li><strong>1993 :</strong> Accords d'Arusha — espoir de paix</li>
+            <li><strong>6 avril 1994 :</strong> Attentat contre l'avion du président — déclenchement du génocide</li>
+          </ul>
+          <div class="ab-box box-light">
+            <strong>💡 Défi de pensée :</strong> Entoure l'événement que ton groupe juge le plus « décisif » dans la descente vers le génocide. Soyez prêts à défendre votre choix devant la classe.
+          </div>
+          <span class="eval-pill ep-formative">✓ Formative — Chronologie dans le journal de bord</span>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-rouge">D</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Réflexion de clôture</span>
+            <span class="badge b-dur">55–75 min</span>
+            <span class="badge b-mode">Individuel</span>
+          </div>
+          <h3>Retour réflexif : ce que j'ai compris</h3>
+          <p>Dans ton journal de bord numérique, rédige un court paragraphe (8–10 lignes) en répondant à la question : <em>« Selon toi, quelle est la cause LA PLUS importante qui explique le génocide du Rwanda ? Justifie ta réponse avec au moins un fait de la séance. »</em></p>
+          <div class="ab-box box-light">
+            <strong>🔗 Outil :</strong> Book Creator ou Google Docs partagé avec ton enseignant·e
+          </div>
+          <span class="eval-pill ep-formative">✓ Formative — Commentaire de l'enseignant·e</span>
+        </div>
+      </div>
+
+      <div class="tache-finale">
+        <div class="tf-icon">📚</div>
+        <div class="tf-content">
+          <h4>Pour la semaine prochaine</h4>
+          <p>Lis le document « La radio comme arme » (distribué en PDF) — une analyse de la Radio des Mille Collines (RTLM), qui a joué un rôle central dans le génocide. Surligne 3 passages qui te frappent et note pourquoi.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEMAINE 2 ════════════ -->
+<div id="semaine2" class="semaine-section">
+  <div class="semaine-header s2-bg">
+    <div class="sh-inner">
+      <div class="sh-num">2</div>
+      <div class="sh-content">
+        <span class="sh-tag">Semaine 2 · 75 minutes</span>
+        <h2 class="sh-title">Propagande &amp; déshumanisation<br><em>Comment la haine se fabrique</em></h2>
+        <p class="sh-sub">Analyse critique de sources primaires — comment des mots et des images peuvent mener à la violence de masse.</p>
+        <div class="sh-dur" style="color:var(--terre);">🕐 75 min · Sources primaires · Analyse critique · Débat</div>
+      </div>
+    </div>
+  </div>
+  <div class="semaine-body s2-body">
+    <div class="container">
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-rouge">A</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Retour sur la lecture</span>
+            <span class="badge b-dark-dur">0–15 min</span>
+            <span class="badge b-dark-mode">En classe entière</span>
+          </div>
+          <h3>La RTLM : une radio qui tue</h3>
+          <p>Partage un passage que tu as souligné dans le document lu à la maison. <strong>Qu'est-ce qui t'a le plus choqué·e ?</strong> La classe fait une mise en commun rapide des extraits marquants de la Radio des Mille Collines — la radio d'État qui appelait à tuer les Tutsis, les qualifiant de « cafards ».</p>
+          <div class="ab-box box-dark">
+            <strong>💬 Question pour lancer la discussion :</strong><br>
+            Comment expliquer que des gens ont obéi aux appels à la violence lancés à la radio ? Qu'est-ce que cela nous dit sur le pouvoir des médias ?
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-rouge">B</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Analyse de sources</span>
+            <span class="badge b-dark-dur">15–45 min</span>
+            <span class="badge b-dark-mode">Dyades</span>
+          </div>
+          <h3>Décortiquer la propagande — Dossier de sources primaires</h3>
+          <p>Par deux, vous analysez un dossier de sources primaires en utilisant la <strong>grille d'analyse documentaire</strong> fournie sur Google Docs. Chaque dyade reçoit une combinaison différente de sources :</p>
+          <ul class="ab-tasks dark">
+            <li>Extraits retranscrits de la RTLM (traduits en français)</li>
+            <li>Article du journal <em>Kangura</em> (pamphlet extrémiste Hutu) avec ses « 10 commandements du Hutu »</li>
+            <li>Affiches de propagande avec images de déshumanisation</li>
+            <li>Données statistiques : évolution de la rhétorique anti-Tutsi 1990–1994</li>
+          </ul>
+          <div class="ab-box box-dark">
+            <strong>📋 Ta grille d'analyse porte sur :</strong><br>
+            1. Quel est le message principal de cette source ?<br>
+            2. Qui est le public cible ? Quel effet cherche-t-on ?<br>
+            3. Quels procédés de déshumanisation sont utilisés ?<br>
+            4. Quel lien peux-tu faire entre ce document et les violences qui ont suivi ?
+          </div>
+          <span class="eval-pill ep-formative-dark">✓ Formative — Grille déposée sur Padlet collectif</span>
+        </div>
+      </div>
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-or">C</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Discussion structurée</span>
+            <span class="badge b-dark-dur">45–65 min</span>
+            <span class="badge b-dark-mode">Classe entière</span>
+          </div>
+          <h3>Débat : Peut-on comparer la propagande rwandaise à d'autres formes de propagande ?</h3>
+          <p>Chaque dyade présente brièvement ses conclusions (2 min). Ensemble, la classe répond à la grande question : <em>« Les mécanismes de déshumanisation utilisés au Rwanda sont-ils propres à ce contexte, ou retrouve-t-on ces mêmes procédés dans d'autres génocides (Shoah, Arménie, Cambodge) ? »</em></p>
+          <div class="ab-box box-dark">
+            <strong>🔗 Liens à explorer (si tu veux aller plus loin) :</strong><br>
+            Musée Mémorial de la Shoah (ressources comparatives) · USC Shoah Foundation · Le Monde diplomatique — Archives 1994
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-or">D</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Connexion présent</span>
+            <span class="badge b-dark-dur">65–75 min</span>
+            <span class="badge b-dark-mode">Individuel</span>
+          </div>
+          <h3>La désinformation aujourd'hui : un lien avec le Rwanda ?</h3>
+          <p>Réfléchis 5 minutes, puis écris dans ton journal : <em>« Est-ce que les réseaux sociaux et internet d'aujourd'hui peuvent jouer un rôle similaire à celui de la RTLM en 1994 ? Donne un exemple contemporain. »</em></p>
+          <div class="ab-box box-dark">
+            <strong>💡 Note :</strong> On n'attend pas une réponse parfaite — mais une réflexion personnelle honnête et argumentée.
+          </div>
+          <span class="eval-pill ep-formative-dark">✓ Formative — Journal de bord</span>
+        </div>
+      </div>
+
+      <div class="tache-or tache-finale">
+        <div class="tf-icon">🎬</div>
+        <div class="tf-content">
+          <h4>Prépare-toi pour la semaine prochaine : Hotel Rwanda</h4>
+          <p>La semaine 3 est consacrée au visionnement et à l'analyse du film <em>Hotel Rwanda</em> (2004, Terry George). En préparation, lis une courte biographie de Paul Rusesabagina et note 2 questions que tu voudrais poser au film.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEMAINE 3 ════════════ -->
+<div id="semaine3" class="semaine-section">
+  <div class="semaine-header s3-bg">
+    <div class="sh-inner">
+      <div class="sh-num">3</div>
+      <div class="sh-content">
+        <span class="sh-tag">Semaine 3 · 75 minutes</span>
+        <h2 class="sh-title">Hotel Rwanda<br><em>Le cinéma comme témoin de l'histoire</em></h2>
+        <p class="sh-sub">Visionnement partiel du film + analyse cinématographique et historique.</p>
+        <div class="sh-dur" style="color:#5ec98a;">🕐 75 min · Visionnement · Analyse de film · Réflexion critique</div>
+      </div>
+    </div>
+  </div>
+  <div class="semaine-body s3-body">
+    <div class="container">
+
+      <!-- FILM BLOCK -->
+      <div class="film-block" style="margin-top:0; border-radius:4px; overflow:hidden;">
+        <div class="film-poster">
+          <div class="film-icon">🎬</div>
+          <div class="film-titre">Hotel Rwanda</div>
+          <div class="film-annee">Terry George · 2004 · 121 min</div>
+          <div style="margin-top:1.2rem; font-size:0.75rem; color:var(--gris); line-height:1.6;">
+            Avec Don Cheadle<br>Sophie Okonedo<br>Nick Nolte
+          </div>
+          <div style="margin-top:1rem; background:rgba(192,57,43,0.2); border-radius:2px; padding:0.4rem 0.8rem; font-size:0.65rem; color:var(--rouge-vif); letter-spacing:0.1em;">CONTENU SENSIBLE — 14+</div>
+        </div>
+        <div class="film-details">
+          <h4>De quoi parle le film ?</h4>
+          <p><em>Hotel Rwanda</em> raconte l'histoire vraie de <strong>Paul Rusesabagina</strong>, directeur de l'Hôtel des Mille Collines à Kigali, qui a réussi à protéger plus de <strong>1 200 réfugiés tutsis et hutus modérés</strong> pendant les 100 jours du génocide. En utilisant ses contacts, son pouvoir de négociation et son sang-froid, il a transformé son hôtel en refuge face à l'horreur.</p>
+          <p>Le film aborde aussi l'<strong>abandon de la communauté internationale</strong> — les journalistes qui partent, les casques bleus qui ne peuvent pas agir, les gouvernements qui détournent le regard.</p>
+          <p style="font-size:0.78rem; color:var(--gris); font-style:italic;">Note critique : Paul Rusesabagina a été condamné en 2021 pour terrorisme par les autorités rwandaises — une controverse qui fait elle-même partie de l'histoire post-génocide et qui sera abordée brièvement.</p>
+          <div class="film-questions">
+            <h5>🔍 Tes questions de visionnement</h5>
+            <div class="film-q"><div class="q-num">1</div>Comment Paul utilise-t-il son réseau et ses ressources pour négocier avec les génocidaires ?</div>
+            <div class="film-q"><div class="q-num">2</div>Quels moments montrent le mieux l'abandon de la communauté internationale ?</div>
+            <div class="film-q"><div class="q-num">3</div>Y a-t-il une scène qui t'a particulièrement touché·e ? Laquelle et pourquoi ?</div>
+            <div class="film-q"><div class="q-num">4</div>Le film donne-t-il une image réaliste et juste du génocide, ou le simplifie-t-il ?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-vert">A</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Mise en contexte</span>
+            <span class="badge b-dur">0–10 min</span>
+            <span class="badge b-mode">Classe entière</span>
+          </div>
+          <h3>Avant le film : cadrer le regard</h3>
+          <p>Avant de lancer le visionnement, un rappel important : <em>Hotel Rwanda</em> est un <strong>film de fiction basé sur des faits réels</strong>. Ce n'est pas un documentaire. Cela signifie que certaines scènes sont romancées, certains personnages sont composites, et certains choix artistiques simplifient la réalité.</p>
+          <div class="ab-box box-vert">
+            <strong>🎯 Ta mission pendant le visionnement :</strong><br>
+            Prends des notes sur les événements du film qui correspondent à ce que tu as appris aux semaines 1 et 2. Note aussi ce qui te semble différent ou simplifié par rapport à l'histoire réelle.
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-vert">B</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Visionnement</span>
+            <span class="badge b-dur">10–60 min</span>
+            <span class="badge b-mode">Classe entière</span>
+          </div>
+          <h3>Visionnement du film — Partie 1 (50 min)</h3>
+          <p>Vous visionnez les <strong>50 premières minutes</strong> du film cette semaine. Le reste sera à visionner à la maison ou lors d'une période libre, en autonomie. Le film complet dure 121 minutes.</p>
+          <ul class="ab-tasks">
+            <li>Tu peux prendre des notes courtes sur une feuille ou dans ton journal numérique</li>
+            <li>Si une scène te touche trop, tu as le droit de regarder ailleurs ou de sortir un moment</li>
+            <li>Concentre-toi particulièrement sur la scène du journaliste Jack Daglish (Nick Nolte) : elle illustre l'abandon international de façon saisissante</li>
+          </ul>
+          <div class="ab-box box-vert">
+            <strong>📍 Scène clé à retenir :</strong> La scène du « bus des Blancs » où les étrangers sont évacués et les Rwandais laissés derrière. Quelle émotion ressens-tu face à cette scène ? Quelle question éthique soulève-t-elle ?
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-vert">C</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Analyse critique</span>
+            <span class="badge b-dur">60–75 min</span>
+            <span class="badge b-mode">Dyades puis collectif</span>
+          </div>
+          <h3>Fiction vs réalité historique — Discussion post-visionnement</h3>
+          <p>Par deux, répondez à : <em>« Le cinéma peut-il rendre justice à un génocide ? Qu'est-ce qu'il peut faire que les livres d'histoire ne peuvent pas faire ? Et qu'est-ce qu'il risque de déformer ? »</em></p>
+          <ul class="ab-tasks">
+            <li>Donnez 2 exemples du film où la fiction vous a semblé <strong>renforcer</strong> la compréhension historique</li>
+            <li>Donnez 1 exemple où elle vous a semblé la <strong>simplifier ou l'édulcorer</strong></li>
+          </ul>
+          <span class="eval-pill ep-formative">✓ Formative — Notes dans le journal, discussion partagée</span>
+        </div>
+      </div>
+
+      <div class="tache-vert tache-finale">
+        <div class="tf-icon">🎬</div>
+        <div class="tf-content">
+          <h4>À compléter avant la semaine 4</h4>
+          <p>Termine le visionnement d'<em>Hotel Rwanda</em> à la maison (environ 70 minutes restantes) et rédige une analyse courte de 15–20 lignes en répondant aux 4 questions de visionnement. Ce texte sera la base de ta participation à la semaine 4.</p>
+        </div>
+      </div>
+
+      <div class="ressources-box" style="margin-top:1.5rem;">
+        <div class="res-item res-light">
+          <div class="res-icon">📝</div>
+          <div class="res-info">
+            <span class="res-type">Article</span>
+            <span class="res-name">BBC News — « Hotel Rwanda : la vérité derrière le film »</span>
+          </div>
+        </div>
+        <div class="res-item res-light">
+          <div class="res-icon">🎥</div>
+          <div class="res-info">
+            <span class="res-type">Documentaire complémentaire</span>
+            <span class="res-name">« Ghosts of Rwanda » — PBS Frontline (YouTube, 2h, VOST)</span>
+          </div>
+        </div>
+        <div class="res-item res-light">
+          <div class="res-icon">📖</div>
+          <div class="res-info">
+            <span class="res-type">Biographie</span>
+            <span class="res-name">« Une nuit ordinaire » — Paul Rusesabagina (autobiographie)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEMAINE 4 ════════════ -->
+<div id="semaine4" class="semaine-section">
+  <div class="semaine-header s4-bg">
+    <div class="sh-inner">
+      <div class="sh-num">4</div>
+      <div class="sh-content">
+        <span class="sh-tag">Semaine 4 · 75 minutes</span>
+        <h2 class="sh-title">Le monde regardait<br><em>L'inaction internationale</em></h2>
+        <p class="sh-sub">Tu joues le rôle d'un délégué au Conseil de sécurité de l'ONU. Vas-tu intervenir — ou non ?</p>
+        <div class="sh-dur" style="color:var(--bleu-info);">🕐 75 min · Jeu de rôle · Simulation ONU · Débat · Témoignage</div>
+      </div>
+    </div>
+  </div>
+  <div class="semaine-body s4-body">
+    <div class="container">
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-bleu">A</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Témoignage vidéo</span>
+            <span class="badge b-dark-dur">0–15 min</span>
+            <span class="badge b-dark-mode">Individuel</span>
+          </div>
+          <h3>Écoute d'un survivant : la voix de ceux qui ont vécu</h3>
+          <p>Visionnement d'un témoignage de survivant·e issu des archives de la <strong>USC Shoah Foundation</strong> ou du Mémorial de Kigali (disponible sur YouTube, en français ou avec sous-titres). Après l'écoute, prends 5 minutes pour noter dans ton journal : <em>ce que ce témoignage t'a appris que les livres n'auraient pas pu te transmettre.</em></p>
+          <div class="ab-box box-dark">
+            <strong>🎯 Suggestion :</strong> Témoignage de Immaculée Ilibagiza disponible sur YouTube (auteure de <em>Rescapée</em>). Durée approximative : 10–12 min.
+          </div>
+          <span class="eval-pill ep-formative-dark">✓ Formative — Réflexion dans le journal de bord</span>
+        </div>
+      </div>
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-bleu">B</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Jeu de rôle simulé</span>
+            <span class="badge b-dark-dur">15–60 min</span>
+            <span class="badge b-dark-mode">Groupes de 5</span>
+          </div>
+          <h3>Simulation : Le Conseil de sécurité de l'ONU — Avril 1994</h3>
+          <p>Tu es délégué·e au Conseil de sécurité. C'est le <strong>10 avril 1994</strong> — 4 jours après le début des massacres. Votre groupe représente l'un des 5 acteurs suivants :</p>
+          <ul class="ab-tasks dark">
+            <li><strong>🇺🇸 États-Unis :</strong> Traumatisés par la Somalie, l'opinion publique est hostile à toute intervention. Votre gouvernement refuse même de prononcer le mot « génocide ».</li>
+            <li><strong>🇫🇷 France :</strong> Vous êtes proches du gouvernement Hutu — vos intérêts géopolitiques compliquent votre position.</li>
+            <li><strong>🇧🇪 Belgique :</strong> 10 soldats belges viennent d'être tués. Vous êtes sous pression pour retirer toutes vos troupes.</li>
+            <li><strong>🇷🇼 Rwanda (FPR) :</strong> Vous représentez les victimes et implorez une intervention immédiate.</li>
+            <li><strong>🌍 ONG internationales (Médecins sans frontières, Croix-Rouge) :</strong> Vous avez des rapports de terrain et demandez une action urgente.</li>
+          </ul>
+          <div class="ab-box box-dark">
+            <strong>📋 Déroulement de la simulation :</strong><br>
+            1. 10 min — Lecture de ta fiche de rôle et préparation de tes arguments<br>
+            2. 20 min — Séance de négociation en groupe (chacun défend sa position)<br>
+            3. 5 min — Vote : le Conseil décide-t-il d'intervenir, de se retirer, ou d'attendre ?<br>
+            4. 10 min — Débrief : confrontation avec ce qui s'est vraiment passé
+          </div>
+          <span class="eval-pill ep-sommative-dark">★ Sommative — Participation à la simulation notée</span>
+        </div>
+      </div>
+
+      <div class="activite-bloc dark-border">
+        <div class="ab-step step-or">C</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-dark-type">Débrief historique</span>
+            <span class="badge b-dark-dur">60–75 min</span>
+            <span class="badge b-dark-mode">Classe entière</span>
+          </div>
+          <h3>Ce qui s'est vraiment passé — et les leçons à en tirer</h3>
+          <p>Après avoir découvert ce que ton groupe a décidé, l'enseignant·e révèle la réalité historique : l'ONU a effectivement <strong>réduit ses forces</strong> de 2 500 à 270 soldats, le général Dallaire a été contraint à l'impuissance, et les grandes puissances n'ont pas agi. En 1998, le président Clinton s'est excusé à Kigali.</p>
+          <div class="ab-box box-dark">
+            <strong>❓ Grande question finale de la semaine :</strong><br>
+            <em>« Si tu avais été à la place du secrétaire général de l'ONU en avril 1994, qu'aurais-tu fait ? Et qu'est-ce que cela implique pour notre responsabilité collective aujourd'hui face aux atrocités dans le monde ? »</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="tache-bleu tache-finale">
+        <div class="tf-icon">✍️</div>
+        <div class="tf-content">
+          <h4>Prépare ta création finale — Semaine 5</h4>
+          <p>Choisis ton format de production finale (infographie, podcast, texte argumentatif, ou carte mentale annotée) et commence à collecter tes idées. La rubrique d'évaluation est disponible sur la plateforme de cours. Tu la présenteras à la semaine 5.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEMAINE 5 ════════════ -->
+<div id="semaine5" class="semaine-section">
+  <div class="semaine-header s5-bg">
+    <div class="sh-inner">
+      <div class="sh-num">5</div>
+      <div class="sh-content">
+        <span class="sh-tag">Semaine 5 · 75 minutes</span>
+        <h2 class="sh-title">Mémoire, justice<br><em>&amp; engagement citoyen</em></h2>
+        <p class="sh-sub">Le génocide est terminé — mais ses effets et ses leçons sont toujours vivants. Que fais-tu de ce que tu as appris ?</p>
+        <div class="sh-dur">🕐 75 min · Synthèse · Production finale · Présentation · Retour réflexif</div>
+      </div>
+    </div>
+  </div>
+  <div class="semaine-body s5-body">
+    <div class="container">
+
+      <div class="activite-bloc">
+        <div class="ab-step step-or">A</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Retour sur soi</span>
+            <span class="badge b-dur">0–15 min</span>
+            <span class="badge b-mode">Individuel</span>
+          </div>
+          <h3>Retrouve tes 3 mots du début</h3>
+          <p>Reviens à la toute première entrée de ton journal de bord (Semaine 1, Activité A). Tu avais noté 3 mots qui te venaient à l'esprit face au mot « Rwanda 1994 ». Relis-les. Puis écris <strong>3 nouveaux mots</strong> — ceux que tu écrirais aujourd'hui.</p>
+          <div class="ab-box box-light">
+            <strong>✍️ Complète cette phrase :</strong> <em>« Entre la semaine 1 et aujourd'hui, ma compréhension du génocide du Rwanda a changé de cette façon : _________ »</em><br><br>
+            Ce retour sur soi est l'un des exercices les plus importants de toute la séquence.
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-or">B</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Le Rwanda aujourd'hui</span>
+            <span class="badge b-dur">15–30 min</span>
+            <span class="badge b-mode">Groupes de 4</span>
+          </div>
+          <h3>Le Rwanda 30 ans après — Reconstruction, justice et mémoire</h3>
+          <p>En groupes, explorez rapidement l'un des 4 thèmes suivants et préparez une synthèse de 3 minutes pour la classe :</p>
+          <ul class="ab-tasks">
+            <li><strong>La justice :</strong> Le Tribunal pénal international pour le Rwanda (TPIR) et les tribunaux Gacaca — comment le Rwanda a-t-il jugé les responsables ?</li>
+            <li><strong>La réconciliation :</strong> Comment les Rwandais Hutus et Tutsis coexistent-ils aujourd'hui ? Le programme « Ndi Umunyarwanda » (Je suis Rwandais).</li>
+            <li><strong>La mémoire :</strong> Le Mémorial de Kigali, la Journée de commémoration du 7 avril, le rôle de l'éducation au Rwanda.</li>
+            <li><strong>Le Rwanda aujourd'hui :</strong> Le pays est souvent cité comme un modèle de développement en Afrique — mais aussi critiqué pour son régime politique. Qu'en est-il ?</li>
+          </ul>
+          <div class="ab-box box-light">
+            <strong>🔗 Ressource :</strong> Site du Mémorial de Kigali (en anglais / français) · Reportages RFI et France 24 sur le Rwanda 30 ans après
+          </div>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-rouge">C</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Production finale</span>
+            <span class="badge b-dur">30–60 min</span>
+            <span class="badge b-mode">Individuel</span>
+          </div>
+          <h3>Partage ta création : présentation de 2–3 minutes</h3>
+          <p>Tu présentes brièvement ta production finale à la classe. Elle peut prendre l'une de ces formes — ton choix, ta voix :</p>
+          <ul class="ab-tasks">
+            <li>📊 <strong>Infographie</strong> (Canva) — résumé visuel des causes, du déroulement et des leçons du génocide</li>
+            <li>🎙️ <strong>Podcast personnel</strong> (2 min · Anchor ou Spotify Podcasts) — ta réflexion sous forme audio</li>
+            <li>✍️ <strong>Texte argumentatif</strong> (400–500 mots) — répond à la question : « Qu'est-ce que le génocide du Rwanda nous apprend sur la responsabilité humaine face aux injustices ? »</li>
+            <li>🗺️ <strong>Carte mentale annotée</strong> (Google Slides ou Miro) — visualisation de tout ce que tu as appris, avec tes propres connexions</li>
+          </ul>
+          <div class="ab-box box-rouge">
+            <strong>📋 Critères d'évaluation (rubrique complète sur la plateforme) :</strong><br>
+            Exactitude historique (30 %) · Profondeur de la réflexion (30 %) · Qualité de communication (20 %) · Créativité (10 %) · Lien avec les droits humains (10 %)
+          </div>
+          <span class="eval-pill ep-sommative">★ Sommative — Production finale notée</span>
+        </div>
+      </div>
+
+      <div class="activite-bloc">
+        <div class="ab-step step-rouge">D</div>
+        <div class="ab-content">
+          <div class="ab-meta">
+            <span class="badge b-type">Clôture</span>
+            <span class="badge b-dur">60–75 min</span>
+            <span class="badge b-mode">Classe entière</span>
+          </div>
+          <h3>Cercle de parole : « Ce que je retiens. Ce que je ferai. »</h3>
+          <p>En cercle, chaque élève complète à voix haute la phrase de son choix. Personne n'est obligé de développer — quelques mots suffisent :</p>
+          <div class="ab-box box-light">
+            <em>« Ce que je retiens de cette séquence, c'est… »</em><br>
+            <em>« Ce que j'ai envie de faire maintenant, c'est… »</em><br>
+            <em>« La question que je continue de porter, c'est… »</em>
+          </div>
+          <p style="margin-top:0.8rem;">La séquence se termine ici — mais la réflexion ne s'arrête pas. Les crises humanitaires et les génocides sont une réalité encore aujourd'hui. Ce que tu as appris sur le Rwanda te donne des outils pour lire le monde.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CITATION ════════════ -->
+<div class="quote-section">
+  <div class="quote-text">« Nous devons nous souvenir parce que si nous ne le faisons pas, nous condamnons les générations futures à répéter notre histoire. »</div>
+  <div class="quote-source">— Immaculée Ilibagiza, survivante du génocide rwandais</div>
+</div>
+
+<!-- ════════════ SYNTHÈSE / ÉVALUATION ════════════ -->
+<section id="synthese">
+  <div class="container">
+    <p class="s-eyebrow" style="color:var(--or);">Bilan de la séquence</p>
+    <h2 class="s-title" style="color:var(--blanc);">Évaluation &amp; objectifs atteints</h2>
+    <div class="s-line"></div>
+
+    <div class="syn-grid">
+      <div class="syn-card">
+        <h4>📋 Rubrique — Production finale</h4>
+        <div class="crit-row"><span>Exactitude historique</span><strong>30 %</strong></div>
+        <div class="crit-row"><span>Profondeur de réflexion</span><strong>30 %</strong></div>
+        <div class="crit-row"><span>Qualité de communication</span><strong>20 %</strong></div>
+        <div class="crit-row"><span>Créativité &amp; originalité</span><strong>10 %</strong></div>
+        <div class="crit-row"><span>Lien avec les droits humains</span><strong>10 %</strong></div>
+      </div>
+      <div class="syn-card">
+        <h4>🗓️ Récapitulatif des 5 semaines</h4>
+        <div class="crit-row"><span>S1 — Racines historiques</span><strong style="color:var(--gris); font-size:0.85rem;">Formative</strong></div>
+        <div class="crit-row"><span>S2 — Propagande &amp; déshumanisation</span><strong style="color:var(--gris); font-size:0.85rem;">Formative</strong></div>
+        <div class="crit-row"><span>S3 — Hotel Rwanda (analyse)</span><strong style="color:var(--gris); font-size:0.85rem;">Formative</strong></div>
+        <div class="crit-row"><span>S4 — Simulation ONU</span><strong style="color:var(--rouge-vif); font-size:0.85rem;">Sommative</strong></div>
+        <div class="crit-row"><span>S5 — Production finale</span><strong style="color:var(--rouge-vif); font-size:0.85rem;">Sommative</strong></div>
+      </div>
+      <div class="syn-card">
+        <h4>🎯 Objectifs couverts</h4>
+        <div class="crit-row"><span>Comprendre les causes du génocide</span><strong style="color:#4caf82;">✓</strong></div>
+        <div class="crit-row"><span>Analyser la propagande génocidaire</span><strong style="color:#4caf82;">✓</strong></div>
+        <div class="crit-row"><span>Lire un film historiquement</span><strong style="color:#4caf82;">✓</strong></div>
+        <div class="crit-row"><span>Évaluer la responsabilité internationale</span><strong style="color:#4caf82;">✓</strong></div>
+        <div class="crit-row"><span>Développer un engagement citoyen</span><strong style="color:#4caf82;">✓</strong></div>
+      </div>
+      <div class="syn-card">
+        <h4>📱 Outils numériques utilisés</h4>
+        <div class="crit-row"><span>Book Creator / Google Docs</span><strong style="color:var(--gris); font-size:0.8rem;">Journal de bord</strong></div>
+        <div class="crit-row"><span>Padlet</span><strong style="color:var(--gris); font-size:0.8rem;">Mur collaboratif</strong></div>
+        <div class="crit-row"><span>Canva / Anchor / Miro</span><strong style="color:var(--gris); font-size:0.8rem;">Production finale</strong></div>
+        <div class="crit-row"><span>Mentimeter / Wooclap</span><strong style="color:var(--gris); font-size:0.8rem;">Sondages interactifs</strong></div>
+        <div class="crit-row"><span>YouTube / USC Shoah Found.</span><strong style="color:var(--gris); font-size:0.8rem;">Vidéos & témoignages</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <p><strong>Séquence pédagogique : Le Génocide du Rwanda — 5 semaines</strong></p>
+  <p>12e année · Histoire contemporaine · 5 × 75 minutes</p>
+  <p>Travail noté 2 — Conception d'une séquence pédagogique médiatisée</p>
+  <p class="footer-mem">À la mémoire des victimes du génocide rwandais de 1994. Kwibuka.</p>
+</footer>
+
+<script>
+// Scroll animation observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 0);
+    }
+  });
+}, { threshold: 0.08 });
+
+// Stagger les activités dans chaque section
+document.querySelectorAll('.activite-bloc').forEach((el, i) => {
+  const siblings = el.parentElement.querySelectorAll('.activite-bloc');
+  const idx = Array.from(siblings).indexOf(el);
+  el.style.transitionDelay = `${idx * 0.1}s`;
+  observer.observe(el);
+});
+
+// Nav active state on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const weekDots = document.querySelectorAll('.week-dot');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 80;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  weekDots.forEach(dot => {
+    dot.style.background = '';
+    dot.style.color = '';
+    dot.style.borderColor = '';
+    if (dot.getAttribute('href') === '#' + current) {
+      dot.style.background = 'var(--rouge)';
+      dot.style.color = 'white';
+      dot.style.borderColor = 'var(--rouge)';
+    }
+  });
+});
+</script>
+</body>
+</html>
